@@ -5,21 +5,25 @@ import os
 app = Flask(__name__)
 TASKS_FILE = "tasks.json"
 
-# Load tasks from file
+# Load tasks if file exists
 if os.path.exists(TASKS_FILE):
     with open(TASKS_FILE, "r") as f:
         tasks = json.load(f)
 else:
     tasks = []
 
+# Save tasks to file
 def save_tasks():
     with open(TASKS_FILE, "w") as f:
         json.dump(tasks, f)
 
+# Home page - show tasks
 @app.route("/")
 def index():
+    # Pass 'tasks' to the template
     return render_template("index.html", tasks=tasks)
 
+# Add a new task
 @app.route("/add", methods=["POST"])
 def add():
     title = request.form.get("title", "").strip()
@@ -28,6 +32,7 @@ def add():
         save_tasks()
     return redirect("/")
 
+# Toggle task done/undone
 @app.route("/toggle/<int:task_id>")
 def toggle(task_id):
     if 0 <= task_id < len(tasks):
@@ -35,6 +40,7 @@ def toggle(task_id):
         save_tasks()
     return redirect("/")
 
+# Delete task
 @app.route("/delete/<int:task_id>")
 def delete(task_id):
     if 0 <= task_id < len(tasks):

@@ -1,22 +1,38 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>To-Do Web App</title>
+    <title>My To-Do App</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f4f4f4; }
+        h1 { text-align: center; color: #333; }
+        form { text-align: center; margin-bottom: 20px; }
+        input[type=text] { padding: 8px; width: 250px; }
+        button { padding: 8px 12px; }
+        ul { list-style: none; padding: 0; max-width: 400px; margin: auto; }
+        li { background: #fff; margin-bottom: 8px; padding: 10px; border-radius: 5px; }
+        li a { margin-left: 10px; text-decoration: none; color: blue; }
+        li a:hover { text-decoration: underline; }
+        s { color: gray; }
+    </style>
 </head>
 <body>
     <h1>My To-Do App</h1>
 
     <form action="/add" method="POST">
-        <input type="text" name="title" placeholder="New task">
+        <input type="text" name="title" placeholder="Add new task" required>
         <button type="submit">Add</button>
     </form>
 
     <ul>
-        {% for i, task in enumerate(tasks) %}
+        {% for task in tasks %}
         <li>
-            {% if task.done %}<s>{{ task.title }}</s>{% else %}{{ task.title }}{% endif %}
-            <a href="/toggle/{{ i }}">[Toggle]</a>
-            <a href="/delete/{{ i }}">[Delete]</a>
+            {% if task.done %}
+                <s>{{ task.title }}</s>
+            {% else %}
+                {{ task.title }}
+            {% endif %}
+            <a href="/toggle/{{ loop.index0 }}">[Toggle]</a>
+            <a href="/delete/{{ loop.index0 }}">[Delete]</a>
         </li>
         {% endfor %}
     </ul>
