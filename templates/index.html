@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do Web App</title>
+</head>
+<body>
+    <h1>My To-Do App</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="title" placeholder="New task">
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for i, task in enumerate(tasks) %}
+        <li>
+            {% if task.done %}<s>{{ task.title }}</s>{% else %}{{ task.title }}{% endif %}
+            <a href="/toggle/{{ i }}">[Toggle]</a>
+            <a href="/delete/{{ i }}">[Delete]</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
